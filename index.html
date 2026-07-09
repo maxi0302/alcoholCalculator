@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alcohol Level Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+    <header class="hero">
+        <img src="logo.png" alt="Logo">
+        <h1>Calculadora de alcoholemia</h1>
+        <p>Calcula tu nivel estimado de alcohol en sangre según las bebidas consumidas.</p>
+    </header>
+    <main class="container">
+        <article class="card">
+            <div class="step">1</div>
+            <h2>Datos personales</h2>
+            <div class="field">
+                <label>Sexo biológico</label>
+                <div class="button-group" id="genderButtons">
+                    <button class="select-btn" data-value="male">Masculino</button>
+                    <button class="select-btn" data-value="female">Femenino</button>
+                </div>
+            </div>
+            <div class="section">
+                <label>Peso</label>
+                <div class="input-group">
+                    <input type="number" id="weightInput" placeholder="Ej: 75" min="30" max="250">
+                    <span>kg</span>
+                </div>
+            </div>
+            <div class="field">
+                <label>Tipo corporal</label>
+                <div class="body-grid">
+                    <button class="body-card" data-value="asthenic">
+                        <h3>Asténico</h3>
+                        <p>Delgado, alto y de tórax estrecho.</p>
+                    </button>
+                    <button class="body-card" data-value="athletic">
+                        <h3>Atlético</h3>
+                        <p>Gran masa muscular.</p>
+                    </button>
+                    <button class="body-card" data-value="pyknic">
+                        <h3>Pícnico</h3>
+                        <p>Redondeado y robusto de baja estatura.</p>
+                    </button>
+                    <button class="body-card" data-value="other">
+                        <h3>Otro</h3>
+                        <p>Ninguno de los anteriores.</p>
+                    </button>
+                </div>
+            </div>
+        </article>
+        <article class="card">
+            <div class="step">2</div>
+    <div class="section-title">
+        <div>
+            <h2>Bebidas consumidas</h2>
+            <p><span id="drinkCounter">0</span> bebidas agregadas</p>
+        </div>
+        <button id="addDrink" class="primary-btn">+ Agregar bebida</button>
+    </div>
+    <div id="emptyState" class="empty-state">
+        <h3>Todavía no agregaste bebidas</h3>
+        <p>Presiona el botón para comenzar.</p>
+    </div>
+    <div id="drinkContainer"></div>
+        </article>
+            <template id="drinkTemplate">
+                <div class="drink-card">
+                    <div class="drink-header">
+                        <h3>Bebida</h3>
+                        <button class="delete-drink">✕</button>
+                        </div>
+                            <div class="drink-body">
+                                <div class="field">
+                                    <label>Tipo de bebida</label>
+                                    <select class="drink-select">
+                                        <optgroup label="Fermentadas">
+                                            <option value="beer" data-degree="5">Cerveza</option>
+                                            <option value="light-beer" data-degree="3.5">Cerveza Light</option>
+                                            <option value="ipa" data-degree="6.5">IPA</option>
+                                            <option value="wine" data-degree="12">Vino</option>
+                                            <option value="cider" data-degree="5.5">Sidra</option>
+                                        </optgroup>
+                                        <optgroup label="Destiladas">
+                                            <option value="vodka" data-degree="40">Vodka</option>
+                                            <option value="whisky" data-degree="40">Whisky</option>
+                                            <option value="tequila" data-degree="38">Tequila</option>
+                                            <option value="rum" data-degree="40">Ron</option>
+                                            <option value="gin" data-degree="40">Gin</option>
+                                        </optgroup>
+                                        <optgroup label="Licores">
+                                            <option value="fernet" data-degree="45">Fernet</option>
+                                            <option value="jagermeister" data-degree="35">Jägermeister</option>
+                                            <option value="campari" data-degree="25">Campari</option>
+                                            <option value="aperol" data-degree="11">Aperol</option>
+                                        </optgroup>
+                                        <option value="custom">Otro...</option>
+                                    </select>
+                                </div>
+                                <div class="field customAlcohol hidden">
+                                    <label>Graduación alcohólica</label>
+                                    <input type="number" min="0" max="96" step="0.1" class="custom-degree" placeholder="Ej. 43.5">
+                                </div>
+                                <div class="field">
+                                    <label>Tipo de vaso</label>
+                                    <select class="glass-select">
+                                        <option value="50">Shot · 50 cc</option>
+                                        <option value="100">Copa de sidra · 100 cc</option>
+                                        <option value="175">Copa de vino · 175 cc</option>
+                                        <option value="300">Trago largo · 300 cc</option>
+                                        <option value="500">Vaso boliche · 500 cc</option>
+                                        <option value="750">Descartable · 750 cc</option>
+                                        <option value="1000">Botella/Jarra · 1000 cc</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label>Alcohol en el vaso</label>
+                                    <div class="slider-header">
+                                        <span>Mezcla</span>
+                                        <span class="percentText">100%</span>
+                                    </div>
+                                    <input class="mix-slider" type="range" min="0" max="100" value="100">
+                                </div>
+                                <div class="field">
+                                    <label>Cantidad</label>
+                                    <div class="quantity">
+                                        <button class="minus">−</button>
+                                        <input class="quantityInput" value="1" readonly>
+                                        <button class="plus">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <article class="card">
+                        <div class="step">3</div>
+                        <h2>Tiempo</h2>
+                        <p>Tiempo transcurrido desde el primer trago</p>
+                        <div class="time-control">
+                            <button id="timeMinus">−</button>
+                            <input id="timeInput" value="0" readonly>
+                            <span>horas</span>
+                            <button id="timePlus">+</button>
+                        </div>
+                    </article>
+                    <article class="card result-card neutral" id="resultCard">
+                        <div class="step">4</div>
+                        <div class="result-header">
+                            <div class="result-icon" id="resultIcon">🍺</div>
+                            <div>
+                                <h2 id="resultTitle">Esperando datos</h2>
+                                <p id="resultSubtitle">Completa la información para calcular el resultado.</p>
+                            </div>
+                        </div>
+                        <button id="calculateBtn" class="primary-btn calculate-btn">Calcular resultado</button>
+                        <div class="result-main">
+                            <span id="bloodAlcohol">0.00</span>
+                            <small>g/L</small>
+                        </div>
+                        <div class="result-info">
+                            <div>
+                                <span class="label">Etanol consumido</span>
+                                <strong id="ethanol">—</strong>
+                            </div>
+                            <div>
+                                <span class="label">Estado</span>
+                                <strong id="resultStatus">—</strong>
+                            </div>
+                        </div>
+                        <p class="result-description" id="resultDescription">Todavía no hay suficientes datos.</p>
+                        <button id="infoBtn" class="info-btn hidden">Más información</button>
+                    </article>
+    </main>
+    <div id="popup" class="popup hidden">
+        <div class="popup-content">
+            <h3 id="popupTitle"></h3>
+            <p id="popupMessage"></p>
+            <button id="closePopup" class="primary-btn">Entendido</button>
+        </div>
+    </div>
+</body>
+<script src="main.js"></script>
+</html>
