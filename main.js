@@ -227,14 +227,14 @@ calculateBtn.addEventListener("click",()=>{
 });
 
 timePlus.addEventListener("click",()=>{
-    elapsedHours++;
+    elapsedHours += 0.5;
     timeInput.value = elapsedHours;
 });
 
 
 timeMinus.addEventListener("click",()=>{
     if(elapsedHours <= 0) return;
-    elapsedHours--;
+    elapsedHours -= 0.5 ;
     timeInput.value = elapsedHours;
 });
 
